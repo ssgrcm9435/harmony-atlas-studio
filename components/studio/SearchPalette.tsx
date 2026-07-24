@@ -36,7 +36,7 @@ export function SearchPalette({ graph }: { graph: HarmonyGraph }) {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return graph.chords.slice(0, 14);
     return graph.chords.filter((chord) =>
-      [chord.symbol, chord.roman, chord.functionLabel, chord.description, chord.source]
+      [chord.symbol, chord.roman, chord.functionLabel, chord.description, chord.source, chord.contextLabel ?? "", ...chord.aliases, ...chord.compatibleScales]
         .join(" ")
         .toLowerCase()
         .includes(normalized),
@@ -55,7 +55,7 @@ export function SearchPalette({ graph }: { graph: HarmonyGraph }) {
       <section className="command-palette" onMouseDown={(event: MouseEvent<HTMLElement>) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Search harmony map">
         <div className="command-input">
           <Search size={18} />
-          <input ref={inputRef} value={query} onChange={(event: ChangeEvent<HTMLInputElement>) => setQuery(event.target.value)} placeholder="Search Cmaj7, dominant, borrowed, V7/ii…" />
+          <input ref={inputRef} value={query} onChange={(event: ChangeEvent<HTMLInputElement>) => setQuery(event.target.value)} placeholder="Search Cmaj7, altered, N6, tritone sub, Dorian…" />
           <button className="icon-button" onClick={() => setOpen(false)}><X size={17} /></button>
         </div>
         <div className="command-results">
@@ -63,7 +63,7 @@ export function SearchPalette({ graph }: { graph: HarmonyGraph }) {
             <div className="command-row" key={chord.id}>
               <button className="command-row__main" onClick={() => choose(chord)}>
                 <span className={`destination-badge destination-badge--${chord.group}`}>{chord.symbol}</span>
-                <span><strong>{chord.functionLabel}</strong><small>{chord.roman} · {chord.source}</small></span>
+                <span><strong>{chord.functionLabel}</strong><small>{chord.roman} · {chord.contextLabel ?? chord.source}</small></span>
                 <Volume2 size={16} />
               </button>
               <button className="command-row__add" onClick={() => addChord({ chordId: chord.id, symbol: chord.symbol, notes: chord.notes, beats: 4 })} title="Add to progression"><Plus size={17} /></button>

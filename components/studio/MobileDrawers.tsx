@@ -14,7 +14,7 @@ export function MobileDrawers({ graph, selected }: { graph: HarmonyGraph; select
 
   return (
     <>
-      {explorerOpen && <div className="drawer-backdrop" onMouseDown={() => setExplorerOpen(false)}><div onMouseDown={(event: MouseEvent<HTMLDivElement>) => event.stopPropagation()}><ExplorerPanel mobile /></div></div>}
+      {explorerOpen && <div className="drawer-backdrop" onMouseDown={() => setExplorerOpen(false)}><div onMouseDown={(event: MouseEvent<HTMLDivElement>) => event.stopPropagation()}><ExplorerPanel graph={graph} mobile /></div></div>}
       {inspectorOpen && <div className="drawer-backdrop drawer-backdrop--right" onMouseDown={() => setInspectorOpen(false)}><div onMouseDown={(event: MouseEvent<HTMLDivElement>) => event.stopPropagation()}><InspectorPanel graph={graph} selected={selected} mobile /></div></div>}
     </>
   );

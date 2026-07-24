@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Harmony Atlas Studio",
     short_name: "Harmony Atlas",
-    description: "Interactive harmony map and composition workspace.",
+    description: "Advanced interactive harmony universe and composition workspace.",
     start_url: "/",
     display: "standalone",
     background_color: "#090b12",

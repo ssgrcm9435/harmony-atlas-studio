@@ -1,8 +1,8 @@
 {
   "name": "harmony-atlas-studio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Interactive harmony graph, chord progression composer, voice-leading analyzer, and MIDI sketchpad.",
+  "description": "Advanced interactive harmony universe, chord-scale explorer, functional analysis engine, progression composer, voice-leading analyzer, and MIDI studio.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev --turbopack",
@@ -36,7 +36,7 @@
     "vitest": "^4.0.0"
   },
   "engines": {
-    "node": ">=22.0.0",
-    "npm": ">=10.0.0"
+    "node": ">=22 <23",
+    "npm": ">=10"
   }
 }

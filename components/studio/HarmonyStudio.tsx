@@ -17,10 +17,16 @@ export function HarmonyStudio() {
   const mode = useHarmonyStore((state) => state.mode);
   const notation = useHarmonyStore((state) => state.notation);
   const density = useHarmonyStore((state) => state.density);
-  const showSevenths = useHarmonyStore((state) => state.showSevenths);
+  const view = useHarmonyStore((state) => state.view);
+  const universeDepth = useHarmonyStore((state) => state.universeDepth);
+  const complexity = useHarmonyStore((state) => state.complexity);
   const showSecondaryDominants = useHarmonyStore((state) => state.showSecondaryDominants);
   const showBorrowed = useHarmonyStore((state) => state.showBorrowed);
   const showCommonTone = useHarmonyStore((state) => state.showCommonTone);
+  const showDiminished = useHarmonyStore((state) => state.showDiminished);
+  const showSubstitutions = useHarmonyStore((state) => state.showSubstitutions);
+  const showChromaticMediants = useHarmonyStore((state) => state.showChromaticMediants);
+  const showClassicalHarmony = useHarmonyStore((state) => state.showClassicalHarmony);
   const theme = useHarmonyStore((state) => state.theme);
   const selectedChordId = useHarmonyStore((state) => state.selectedChordId);
   const setSelectedChord = useHarmonyStore((state) => state.setSelectedChord);
@@ -30,11 +36,32 @@ export function HarmonyStudio() {
     mode,
     notation,
     density,
-    showSevenths,
+    view,
+    universeDepth,
+    complexity,
     showSecondaryDominants,
     showBorrowed,
     showCommonTone,
-  }), [tonic, mode, notation, density, showSevenths, showSecondaryDominants, showBorrowed, showCommonTone]);
+    showDiminished,
+    showSubstitutions,
+    showChromaticMediants,
+    showClassicalHarmony,
+  }), [
+    tonic,
+    mode,
+    notation,
+    density,
+    view,
+    universeDepth,
+    complexity,
+    showSecondaryDominants,
+    showBorrowed,
+    showCommonTone,
+    showDiminished,
+    showSubstitutions,
+    showChromaticMediants,
+    showClassicalHarmony,
+  ]);
 
   const selected = graph.chords.find((chord) => chord.id === selectedChordId) ?? null;
 
@@ -49,9 +76,9 @@ export function HarmonyStudio() {
 
   return (
     <main className="studio-shell">
-      <TopBar />
+      <TopBar graph={graph} />
       <div className="studio-workspace">
-        <div className="desktop-panel"><ExplorerPanel /></div>
+        <div className="desktop-panel"><ExplorerPanel graph={graph} /></div>
         <GraphCanvas graph={graph} />
         <div className="desktop-panel"><InspectorPanel graph={graph} selected={selected} /></div>
       </div>

@@ -11,10 +11,12 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import type { HarmonyGraph } from "@/lib/music/types";
 import { useHarmonyStore } from "@/lib/store";
 
-export function TopBar() {
+export function TopBar({ graph }: { graph: HarmonyGraph }) {
   const theme = useHarmonyStore((state) => state.theme);
+  const view = useHarmonyStore((state) => state.view);
   const audioEnabled = useHarmonyStore((state) => state.audioEnabled);
   const toggleTheme = useHarmonyStore((state) => state.toggleTheme);
   const toggleAudio = useHarmonyStore((state) => state.toggleAudio);
@@ -29,15 +31,21 @@ export function TopBar() {
         <div className="brand-mark"><Compass size={21} /></div>
         <div>
           <strong>Harmony Atlas</strong>
-          <span>Composition Studio</span>
+          <span>Advanced Composition Studio</span>
         </div>
       </div>
 
       <button className="search-trigger" onClick={() => setSearchOpen(true)}>
         <Search size={16} />
-        <span>Search chords and functions</span>
+        <span>Search chords, functions, scales, substitutions</span>
         <kbd>⌘ K</kbd>
       </button>
+
+      <div className="topbar__status">
+        <span>{view === "universe" ? "Universe" : "Functional"}</span>
+        <strong>{graph.statistics.chordCount}</strong>
+        <small>nodes</small>
+      </div>
 
       <nav className="topbar__actions" aria-label="Application controls">
         <button className="icon-button mobile-only" onClick={() => setExplorerOpen(true)} title="Open harmony controls">

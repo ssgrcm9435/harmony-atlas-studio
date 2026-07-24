@@ -12,7 +12,7 @@ import {
   useReactFlow,
   type NodeMouseHandler,
 } from "@xyflow/react";
-import { Maximize2, MousePointer2 } from "lucide-react";
+import { Maximize2, MousePointer2, Orbit } from "lucide-react";
 import { playChord } from "@/lib/audio/audio-engine";
 import { toReactFlowGraph } from "@/lib/music/graph";
 import type { HarmonyGraph } from "@/lib/music/types";
@@ -28,12 +28,13 @@ function CanvasContent({ graph }: { graph: HarmonyGraph }) {
   const addChord = useHarmonyStore((state) => state.addChord);
   const audioEnabled = useHarmonyStore((state) => state.audioEnabled);
   const density = useHarmonyStore((state) => state.density);
+  const view = useHarmonyStore((state) => state.view);
   const { nodes, edges } = useMemo(() => toReactFlowGraph(graph), [graph]);
 
   useEffect(() => {
-    const id = window.setTimeout(() => fitView({ padding: 0.22, duration: 550 }), 80);
+    const id = window.setTimeout(() => fitView({ padding: view === "universe" ? 0.1 : 0.2, duration: 650 }), 100);
     return () => window.clearTimeout(id);
-  }, [fitView, graph]);
+  }, [fitView, graph, view]);
 
   const onNodeClick: NodeMouseHandler = async (_, node) => {
     const chord = graph.chords.find((item) => item.id === node.id);
@@ -57,10 +58,10 @@ function CanvasContent({ graph }: { graph: HarmonyGraph }) {
       nodeTypes={nodeTypes}
       onNodeClick={onNodeClick}
       onNodeDoubleClick={onNodeDoubleClick}
-      minZoom={0.18}
-      maxZoom={2.4}
+      minZoom={0.08}
+      maxZoom={2.8}
       fitView
-      fitViewOptions={{ padding: 0.22 }}
+      fitViewOptions={{ padding: view === "universe" ? 0.1 : 0.2 }}
       proOptions={{ hideAttribution: true }}
       selectionOnDrag={false}
       panOnScroll
@@ -68,16 +69,21 @@ function CanvasContent({ graph }: { graph: HarmonyGraph }) {
       zoomOnScroll
       nodesConnectable={false}
       deleteKeyCode={null}
-      className="harmony-flow"
+      onlyRenderVisibleElements={view === "universe"}
+      className={`harmony-flow harmony-flow--${view}`}
     >
       <Background variant={BackgroundVariant.Dots} gap={24} size={1} />
       <Controls showInteractive={false} position="bottom-left" />
-      {density === 3 && <MiniMap pannable zoomable position="bottom-right" nodeStrokeWidth={3} />}
+      {(density === 3 || view === "universe") && <MiniMap pannable zoomable position="bottom-right" nodeStrokeWidth={3} />}
       <Panel position="top-left" className="canvas-hint">
-        <MousePointer2 size={14} /> Click to audition · double-click to add
+        {view === "universe" ? <Orbit size={14} /> : <MousePointer2 size={14} />}
+        {view === "universe"
+          ? "Recursive contexts · click to inspect · use Recenter to expand"
+          : "Click to audition · double-click to add"}
       </Panel>
-      <Panel position="top-right">
-        <button className="icon-button canvas-fit" onClick={() => fitView({ padding: 0.2, duration: 450 })} title="Fit graph">
+      <Panel position="top-right" className="canvas-toolbar">
+        <span className="canvas-count">{graph.statistics.chordCount} chords · {graph.statistics.edgeCount} paths</span>
+        <button className="icon-button canvas-fit" onClick={() => fitView({ padding: view === "universe" ? 0.08 : 0.2, duration: 450 })} title="Fit graph">
           <Maximize2 size={17} />
         </button>
       </Panel>

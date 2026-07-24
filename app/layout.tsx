@@ -4,13 +4,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Harmony Atlas Studio",
   description:
-    "Explore chord relationships, audition harmony, design progressions, analyze voice leading, and export MIDI.",
+    "Explore recursive harmonic contexts, advanced tonal and chromatic harmony, chord-scale relationships, voice leading, progression analysis, and MIDI export.",
   applicationName: "Harmony Atlas Studio",
   keywords: [
     "music theory",
     "harmony",
     "chord progression",
     "circle of fifths",
+    "recursive harmony",
+    "jazz harmony",
+    "classical harmony",
     "composition",
     "MIDI",
   ],
@@ -29,7 +32,7 @@ export const viewport: Viewport = {
 const themeBootScript = `
   (() => {
     try {
-      const saved = localStorage.getItem("harmony-atlas-studio-v1");
+      const saved = localStorage.getItem("harmony-atlas-studio-v2");
       const theme = saved ? JSON.parse(saved)?.state?.theme : "dark";
       document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
       document.documentElement.style.colorScheme = theme === "light" ? "light" : "dark";

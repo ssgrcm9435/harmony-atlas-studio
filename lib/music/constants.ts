@@ -3,35 +3,113 @@ import type { ChordQuality, ModeName } from "./types";
 export const NOTE_NAMES_SHARP = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
 export const NOTE_NAMES_FLAT = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
 
-export const MODE_LABELS: Record<ModeName, string> = {
-  major: "Major",
-  naturalMinor: "Natural minor",
-  dorian: "Dorian",
-  mixolydian: "Mixolydian",
+export interface ModeDefinition {
+  label: string;
+  shortLabel: string;
+  intervals: number[];
+  family: "major" | "minor" | "symmetric";
+  description: string;
+}
+
+export const MODE_DEFINITIONS: Record<ModeName, ModeDefinition> = {
+  major: {
+    label: "Major / Ionian",
+    shortLabel: "Major",
+    intervals: [0, 2, 4, 5, 7, 9, 11],
+    family: "major",
+    description: "The primary major-key system used in tonal harmony.",
+  },
+  naturalMinor: {
+    label: "Natural minor / Aeolian",
+    shortLabel: "Natural minor",
+    intervals: [0, 2, 3, 5, 7, 8, 10],
+    family: "minor",
+    description: "The natural minor collection with modal dominant and subtonic.",
+  },
+  harmonicMinor: {
+    label: "Harmonic minor",
+    shortLabel: "Harmonic minor",
+    intervals: [0, 2, 3, 5, 7, 8, 11],
+    family: "minor",
+    description: "Minor with a raised leading tone, producing V7 and vii°7.",
+  },
+  melodicMinor: {
+    label: "Melodic minor",
+    shortLabel: "Melodic minor",
+    intervals: [0, 2, 3, 5, 7, 9, 11],
+    family: "minor",
+    description: "Jazz melodic minor / ascending classical form.",
+  },
+  dorian: {
+    label: "Dorian",
+    shortLabel: "Dorian",
+    intervals: [0, 2, 3, 5, 7, 9, 10],
+    family: "minor",
+    description: "Minor mode with a characteristic natural sixth.",
+  },
+  phrygian: {
+    label: "Phrygian",
+    shortLabel: "Phrygian",
+    intervals: [0, 1, 3, 5, 7, 8, 10],
+    family: "minor",
+    description: "Minor mode with a characteristic flat second.",
+  },
+  lydian: {
+    label: "Lydian",
+    shortLabel: "Lydian",
+    intervals: [0, 2, 4, 6, 7, 9, 11],
+    family: "major",
+    description: "Major mode with a bright raised fourth.",
+  },
+  mixolydian: {
+    label: "Mixolydian",
+    shortLabel: "Mixolydian",
+    intervals: [0, 2, 4, 5, 7, 9, 10],
+    family: "major",
+    description: "Major mode with a flat seventh and dominant-tonic color.",
+  },
+  locrian: {
+    label: "Locrian",
+    shortLabel: "Locrian",
+    intervals: [0, 1, 3, 5, 6, 8, 10],
+    family: "minor",
+    description: "Diminished-tonic mode with flat second and flat fifth.",
+  },
+  harmonicMajor: {
+    label: "Harmonic major",
+    shortLabel: "Harmonic major",
+    intervals: [0, 2, 4, 5, 7, 8, 11],
+    family: "major",
+    description: "Major with a flat sixth, combining major tonic and minor-subdominant color.",
+  },
+  doubleHarmonic: {
+    label: "Double harmonic major",
+    shortLabel: "Double harmonic",
+    intervals: [0, 1, 4, 5, 7, 8, 11],
+    family: "major",
+    description: "Major tonic with flat second and flat sixth; highly symmetrical augmented-second color.",
+  },
+  neapolitanMinor: {
+    label: "Neapolitan minor",
+    shortLabel: "Neapolitan minor",
+    intervals: [0, 1, 3, 5, 7, 8, 11],
+    family: "minor",
+    description: "Harmonic minor with a flat second, emphasizing Neapolitan color.",
+  },
 };
 
-export const MODE_INTERVALS: Record<ModeName, number[]> = {
-  major: [0, 2, 4, 5, 7, 9, 11],
-  naturalMinor: [0, 2, 3, 5, 7, 8, 10],
-  dorian: [0, 2, 3, 5, 7, 9, 10],
-  mixolydian: [0, 2, 4, 5, 7, 9, 10],
-};
+export const MODE_LABELS = Object.fromEntries(
+  Object.entries(MODE_DEFINITIONS).map(([key, value]) => [key, value.label]),
+) as Record<ModeName, string>;
 
-export const TRIAD_QUALITIES: Record<ModeName, ChordQuality[]> = {
-  major: ["major", "minor", "minor", "major", "major", "minor", "diminished"],
-  naturalMinor: ["minor", "diminished", "major", "minor", "minor", "major", "major"],
-  dorian: ["minor", "minor", "major", "major", "minor", "diminished", "major"],
-  mixolydian: ["major", "minor", "diminished", "major", "minor", "minor", "major"],
-};
-
-export const SEVENTH_QUALITIES: Record<ModeName, ChordQuality[]> = {
-  major: ["major7", "minor7", "minor7", "major7", "dominant7", "minor7", "halfDiminished7"],
-  naturalMinor: ["minor7", "halfDiminished7", "major7", "minor7", "minor7", "major7", "dominant7"],
-  dorian: ["minor7", "minor7", "major7", "dominant7", "minor7", "halfDiminished7", "major7"],
-  mixolydian: ["dominant7", "minor7", "halfDiminished7", "major7", "minor7", "minor7", "major7"],
-};
+export const MODE_INTERVALS = Object.fromEntries(
+  Object.entries(MODE_DEFINITIONS).map(([key, value]) => [key, value.intervals]),
+) as Record<ModeName, number[]>;
 
 export const QUALITY_INTERVALS: Record<ChordQuality, number[]> = {
+  power: [0, 7],
+  sus2: [0, 2, 7],
+  sus4: [0, 5, 7],
   major: [0, 4, 7],
   minor: [0, 3, 7],
   diminished: [0, 3, 6],
@@ -39,10 +117,40 @@ export const QUALITY_INTERVALS: Record<ChordQuality, number[]> = {
   dominant7: [0, 4, 7, 10],
   major7: [0, 4, 7, 11],
   minor7: [0, 3, 7, 10],
+  diminished7: [0, 3, 6, 9],
   halfDiminished7: [0, 3, 6, 10],
+  minorMajor7: [0, 3, 7, 11],
+  augmentedMajor7: [0, 4, 8, 11],
+  augmented7: [0, 4, 8, 10],
+  major6: [0, 4, 7, 9],
+  minor6: [0, 3, 7, 9],
+  add9: [0, 4, 7, 14],
+  minorAdd9: [0, 3, 7, 14],
+  major9: [0, 4, 7, 11, 14],
+  minor9: [0, 3, 7, 10, 14],
+  dominant9: [0, 4, 7, 10, 14],
+  major11: [0, 4, 7, 11, 14, 17],
+  minor11: [0, 3, 7, 10, 14, 17],
+  dominant11: [0, 4, 7, 10, 14, 17],
+  major13: [0, 4, 7, 11, 14, 17, 21],
+  minor13: [0, 3, 7, 10, 14, 17, 21],
+  dominant13: [0, 4, 7, 10, 14, 17, 21],
+  dominant7Flat5: [0, 4, 6, 10],
+  dominant7Sharp5: [0, 4, 8, 10],
+  major7Flat5: [0, 4, 6, 11],
+  minor7Sharp5: [0, 3, 8, 10],
+  diminishedMajor7: [0, 3, 6, 11],
+  dominant7Sus4: [0, 5, 7, 10],
+  italianAug6: [0, 4, 10],
+  frenchAug6: [0, 4, 6, 10],
+  germanAug6: [0, 4, 7, 10],
+  custom: [0, 4, 7],
 };
 
 export const QUALITY_SUFFIX: Record<ChordQuality, string> = {
+  power: "5",
+  sus2: "sus2",
+  sus4: "sus4",
   major: "",
   minor: "m",
   diminished: "°",
@@ -50,10 +158,40 @@ export const QUALITY_SUFFIX: Record<ChordQuality, string> = {
   dominant7: "7",
   major7: "maj7",
   minor7: "m7",
+  diminished7: "°7",
   halfDiminished7: "ø7",
+  minorMajor7: "m(maj7)",
+  augmentedMajor7: "+maj7",
+  augmented7: "+7",
+  major6: "6",
+  minor6: "m6",
+  add9: "add9",
+  minorAdd9: "m(add9)",
+  major9: "maj9",
+  minor9: "m9",
+  dominant9: "9",
+  major11: "maj11",
+  minor11: "m11",
+  dominant11: "11",
+  major13: "maj13",
+  minor13: "m13",
+  dominant13: "13",
+  dominant7Flat5: "7♭5",
+  dominant7Sharp5: "7♯5",
+  major7Flat5: "maj7♭5",
+  minor7Sharp5: "m7♯5",
+  diminishedMajor7: "°maj7",
+  dominant7Sus4: "7sus4",
+  italianAug6: "It+6",
+  frenchAug6: "Fr+6",
+  germanAug6: "Ger+6",
+  custom: "",
 };
 
 export const QUALITY_LABEL: Record<ChordQuality, string> = {
+  power: "Power chord",
+  sus2: "Suspended second",
+  sus4: "Suspended fourth",
   major: "Major triad",
   minor: "Minor triad",
   diminished: "Diminished triad",
@@ -61,5 +199,32 @@ export const QUALITY_LABEL: Record<ChordQuality, string> = {
   dominant7: "Dominant seventh",
   major7: "Major seventh",
   minor7: "Minor seventh",
+  diminished7: "Fully diminished seventh",
   halfDiminished7: "Half-diminished seventh",
+  minorMajor7: "Minor-major seventh",
+  augmentedMajor7: "Augmented-major seventh",
+  augmented7: "Augmented dominant seventh",
+  major6: "Major sixth",
+  minor6: "Minor sixth",
+  add9: "Major add-nine",
+  minorAdd9: "Minor add-nine",
+  major9: "Major ninth",
+  minor9: "Minor ninth",
+  dominant9: "Dominant ninth",
+  major11: "Major eleventh",
+  minor11: "Minor eleventh",
+  dominant11: "Dominant eleventh",
+  major13: "Major thirteenth",
+  minor13: "Minor thirteenth",
+  dominant13: "Dominant thirteenth",
+  dominant7Flat5: "Dominant seventh flat five",
+  dominant7Sharp5: "Dominant seventh sharp five",
+  major7Flat5: "Major seventh flat five",
+  minor7Sharp5: "Minor seventh sharp five",
+  diminishedMajor7: "Diminished-major seventh",
+  dominant7Sus4: "Dominant seventh suspended fourth",
+  italianAug6: "Italian augmented sixth",
+  frenchAug6: "French augmented sixth",
+  germanAug6: "German augmented sixth",
+  custom: "Scale-derived sonority",
 };
